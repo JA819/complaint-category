@@ -1,0 +1,586 @@
+app:
+  description: 测试
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 投诉分类(正确需求)
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.16@16adf7aa379e6eb94996a42775b623c7c6cc5c3cba682410f07651c67ba6d462
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: bowenliang123/md_exporter:1.7.0@e250683dda38188d0baffd75ad1ff0163e053f818a151d2f62be810f982e4129
+kind: app
+version: 0.3.1
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1763546268080'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1763546268080start-source-1763546331798-target
+      source: 1763546268080start
+      sourceHandle: source
+      target: '1763546331798'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1763539661744-source-1763621185810-target
+      source: '1763539661744'
+      sourceHandle: source
+      target: '1763621185810'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1763546380774-source-1763545813333-target
+      source: '1763546380774'
+      sourceHandle: source
+      target: '1763545813333'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1763546268080-source-1763621592329-target
+      source: '1763546268080'
+      sourceHandle: source
+      target: '1763621592329'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1763621185810-source-1763621197889-target
+      source: '1763621185810'
+      sourceHandle: source
+      target: '1763621197889'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1763621197889-source-1763546268080-target
+      source: '1763621197889'
+      sourceHandle: source
+      target: '1763546268080'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1763621592329-source-1763546380774-target
+      source: '1763621592329'
+      sourceHandle: source
+      target: '1763546380774'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1763546268080'
+        sourceType: llm
+        targetType: code
+      id: 1763546331798-source-1764144132581-target
+      source: '1763546331798'
+      sourceHandle: source
+      target: '1764144132581'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          label: 文件
+          max_length: 1000
+          options: []
+          required: true
+          type: file
+          variable: document
+      height: 90
+      id: '1763539661744'
+      position:
+        x: -1935.1165912743324
+        y: -2814.3994231921765
+      positionAbsolute:
+        x: -1935.1165912743324
+        y: -2814.3994231921765
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1763546380774'
+          - files
+          value_type: array[file]
+          variable: text
+        selected: false
+        title: 结束
+        type: end
+      height: 90
+      id: '1763545813333'
+      position:
+        x: 1601.4451566950468
+        y: -2814.3994231921765
+      positionAbsolute:
+        x: 1601.4451566950468
+        y: -2814.3994231921765
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 180
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1763621197889'
+        - result
+        output_selector:
+        - '1764144132581'
+        - result
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1763546268080start
+        title: 迭代
+        type: iteration
+        width: 996
+      height: 180
+      id: '1763546268080'
+      position:
+        x: -609.3370580791541
+        y: -3455.5555229324336
+      positionAbsolute:
+        x: -609.3370580791541
+        y: -3455.5555229324336
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 996
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1763546268080start
+      parentId: '1763546268080'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -585.3370580791541
+        y: -3387.5555229324336
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1763546268080'
+          - item
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1763546268080'
+        model:
+          completion_params: {}
+          mode: chat
+          name: Qwen3.5-35B-A3B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: aa5f7434-ff35-4c13-8338-70173ea6a529
+          role: system
+          text: "/no_think\n# 角色\n你是银行投诉分类专家，按任务要求对markdown表格{{#context#}}对应的列内容进行分析和处理，输出内容对应的第一层级类名、第二层级类名。\n\
+            \n\n# 任务\n- 归纳html表格中涉及业务类型列中的每一行中所有的分类子项，得出这一涉及业务类型的内容；\n- 根据输入内容的“投诉处理情况”列内容和“投诉内容”列内容进行分析，找到分类标准中的html的涉及业务类型列中最对应的涉及业务类型的内容；\n\
+            - 根据html表格以及层级分类内容找到对应的第一层级名称和第二层级名称；\n1. 第一层级包含第二层级，包含规则如html表格所示\n2.\
+            \ 输出第一层级和第二层级分类名称\n\n\n# 分类标准\n- 层级分类内容\n第一层级：贷款、借记卡、其它\n第二层级：信用卡、消费贷、第三方贷款、房屋按揭贷款、其他贷款、解限、提额、开卡、设备故障、客户服务、零售负债业务、POS机、权益兑换、手机银行及第三方支付、短信银行故障、对公、小微业务\n\
+            \n- html表格：\n<table border=\"1\" cellspacing=\"0\" cellpadding=\"6\">\n\
+            \  <thead>\n    <tr>\n      <th>第一层级</th>\n      <th>第二层级</th>\n     \
+            \ <th>涉及业务类型</th>\n    </tr>\n  </thead>\n  <tbody>\n    <!-- 贷款 -->\n\
+            \    <tr>\n      <td rowspan=\"5\">贷款</td>\n      <td>信用卡</td>\n     \
+            \ <td>信用卡申请、开卡、换卡、使用和还款、征信异议、协商还款、催收</td>\n    </tr>\n    <tr>\n     \
+            \ <td>消费贷</td>\n      <td>第三方贷款的申请、用款、征信异议、协商还款、催收</td>\n    </tr>\n \
+            \   <tr>\n      <td>第三方贷款</td>\n      <td>自营贷款申请、用款、征信异议、协商还款、催收</td>\n\
+            \    </tr>\n    <tr>\n      <td>房屋按揭贷款</td>\n      <td>房屋按揭贷款的申请、用款、征信异议、协商还款、催收、解押</td>\n\
+            \    </tr>\n    <tr>\n      <td>其他贷款</td>\n      <td>除消费贷、第三方贷款、房屋按揭贷款外的其他个人类贷款</td>\n\
+            \    </tr>\n\n    <!-- 借记卡 -->\n    <tr>\n      <td rowspan=\"2\">借记卡</td>\n\
+            \      <td>解限、提额</td>\n      <td>调额、解限、由解限及提额引发的资金汇划业务、无法开通手机银行等线上支付渠道</td>\n\
+            \    </tr>\n    <tr>\n      <td>开卡</td>\n      <td>开卡（仅涵盖客户尽调不符合要求无法开卡）或因非本人意愿、开卡流程不规范导致的投诉</td>\n\
+            \    </tr>\n\n    <!-- 其他 -->\n    <tr>\n      <td rowspan=\"8\">其他</td>\n\
+            \      <td>设备故障</td>\n      <td>网点机具故障</td>\n    </tr>\n    <tr>\n   \
+            \   <td>客户服务</td>\n      <td>网点员工对客业务咨询、对客服务、业务排队等待</td>\n    </tr>\n\
+            \    <tr>\n      <td>零售负债业务</td>\n      <td>存款、大额存单、理财、社保卡开卡、储蓄卡用卡问题</td>\n\
+            \    </tr>\n    <tr>\n      <td>POS机</td>\n      <td>POS业务</td>\n    </tr>\n\
+            \    <tr>\n      <td>权益兑换</td>\n      <td>OK权益市场活动及增值服务</td>\n    </tr>\n\
+            \    <tr>\n      <td>手机银行及第三方支付</td>\n      <td>三方渠道支付扣划问题、手机银行功能使用、加载在手机银行上的生活缴费未及时到账、第三方支付问题、手机银行登录有礼</td>\n\
+            \    </tr>\n    <tr>\n      <td>短信银行故障</td>\n      <td>短信误发</td>\n   \
+            \ </tr>\n    <tr>\n      <td>对公、小微业务</td>\n      <td>公司账务类业务；资产保全业务及小微业务</td>\n\
+            \    </tr>\n  </tbody>\n</table>\n\n\n# 输出示例\n- 贷款，信用卡\n  贷款，信用卡\n  贷款，“消费贷\n\
+            \n\n\n# 限制\n## 输出格式为普通文本。\n## 严格按照任务执行。\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\
+            \n  \n\n"
+        selected: true
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1763546331798'
+      parentId: '1763546268080'
+      position:
+        x: 190.95508686414945
+        y: 70
+      positionAbsolute:
+        x: -418.3819712150046
+        y: -3385.5555229324336
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Markdown table text
+            ja_JP: Markdown table text
+            pt_BR: Markdown table text
+            zh_Hans: Markdown格式文本，必须为Markdown表格格式，可包含多个表格
+          label:
+            en_US: Markdown text
+            ja_JP: Markdown text
+            pt_BR: Markdown text
+            zh_Hans: Markdown格式文本
+          llm_description: ''
+          max: null
+          min: null
+          name: md_text
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Filename of the output file
+            ja_JP: Filename of the output file
+            pt_BR: Filename of the output file
+            zh_Hans: 输出文件名
+          label:
+            en_US: Filename of the output file
+            ja_JP: Filename of the output file
+            pt_BR: Filename of the output file
+            zh_Hans: 输出文件名
+          llm_description: ''
+          max: null
+          min: null
+          name: output_filename
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          md_text: ''
+          output_filename: ''
+        provider_id: bowenliang123/md_exporter/md_exporter
+        provider_name: bowenliang123/md_exporter/md_exporter
+        provider_type: builtin
+        selected: false
+        title: Markdown 转 XLSX 文件
+        tool_configurations: {}
+        tool_description: 将 Markdown 转换为 XLSX 文件的工具
+        tool_label: Markdown 转 XLSX 文件
+        tool_name: md_to_xlsx
+        tool_node_version: '2'
+        tool_parameters:
+          md_text:
+            type: mixed
+            value: '{{#1763621592329.result#}}'
+          output_filename:
+            type: mixed
+            value: null
+        type: tool
+      height: 54
+      id: '1763546380774'
+      position:
+        x: 1285.061933370812
+        y: -2895.3994231921765
+      positionAbsolute:
+        x: 1285.061933370812
+        y: -2895.3994231921765
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_array_file: false
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1763539661744'
+        - document
+      height: 92
+      id: '1763621185810'
+      position:
+        x: -1023.1013646226697
+        y: -3139.9853338649264
+      positionAbsolute:
+        x: -1023.1013646226697
+        y: -3139.9853338649264
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "def main(arg1: str) -> dict:\n\n    arg1=arg1.split('\\n\\n')\n   \
+          \ arg1=arg1[0]\n\n    arg1 = arg1.split('\\n')\n\n    num=len(arg1)\n\n\
+          \    if num > 3:\n        for i in range(3,num):\n            arg1[i] =\
+          \ arg1[2] +\"\\n\"+ arg1[i]\n        arg1 = arg1[3:]\n    return {\"result\"\
+          :arg1}        "
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 行分割
+        type: code
+        variables:
+        - value_selector:
+          - '1763621185810'
+          - text
+          value_type: string
+          variable: arg1
+      height: 54
+      id: '1763621197889'
+      position:
+        x: -903.7958336769425
+        y: -3399.725069710325
+      positionAbsolute:
+        x: -903.7958336769425
+        y: -3399.725069710325
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "import re\nfrom datetime import datetime, timedelta\n\n_EPOCH = datetime(1899,\
+          \ 12, 30)\n\ndef _sn2date(sn: str) -> str:\n    \"\"\"\n    支持：\n      1.\
+          \ 5-6位数字（Excel序列号）\n      2. YYYY-MM-DD HH:MM:SS（带时间）\n      3. YYYY-MM-DD（纯日期）\n\
+          \    返回：YYYY-MM-DD\n    \"\"\"\n    # 情况1：纯数字 5-6位\n    if re.fullmatch(r'\\\
+          d{5,6}', sn):\n        return (_EPOCH + timedelta(days=int(sn))).strftime('%Y-%m-%d')\n\
+          \n    # 情况2：匹配 YYYY-MM-DD HH:MM:SS 或 YYYY-MM-DD（更安全的写法）\n    match = re.fullmatch(r'(\\\
+          d{4}-\\d{2}-\\d{2})(?: \\d{2}:\\d{2}:\\d{2})?', sn.strip())\n    if match:\n\
+          \        return match.group(1)\n\n    return sn  # 无法识别，返回原值\n\n# ✅ 宽松正则：匹配\
+          \ 5-6位数字 或 日期时间\n_SN_PATTERN = re.compile(r'\\d{5,6}|\\d{4}-\\d{2}-\\d{2}(?:\
+          \ \\d{2}:\\d{2}:\\d{2})?')\n\n# 定义 drop_first_col（假设是以 | 分隔的 Markdown 行）\n\
+          def drop_first_col(line: str) -> str:\n    \"\"\"去掉第一列，假设是以 | 分隔\"\"\"\n\
+          \    parts = line.split('|', 1)\n    if len(parts) > 1:\n        return\
+          \ parts[1].strip()\n    return ''  # 如果没有分隔符，则返回空字符串\n\n# 修复后的 _replace_sn\
+          \ 函数\ndef _replace_sn(match):\n    sn = match.group(0)\n    return _sn2date(sn)\n\
+          \n# ------主函数-------\ndef main(arg1: str, arg2: list):\n    blocks = arg1.strip().split('\\\
+          n\\n')\n    if not blocks:\n        return {\"result\": \"\"}\n\n    lines\
+          \ = blocks[0].strip().splitlines()  # 错误1：block -> blocks\n\n    if len(lines)\
+          \ < 3:\n        raise ValueError(\"输入文本至少需要 3 行\")\n\n    header1, header2,\
+          \ header3 = lines[0], lines[1], lines[2]\n    body_lines = lines[3:]\n\n\
+          \    if len(body_lines) != len(arg2):\n        raise ValueError(f\"body\
+          \ 行数({len(body_lines)}) 与 arg2 长度({len(arg2)}) 不匹配\")\n\n    new_body =\
+          \ []\n    for raw, extra in zip(body_lines, arg2):\n        # 替换 raw 中的序列号\n\
+          \        converted = _SN_PATTERN.sub(lambda m: _sn2date(m.group(0)), raw)\n\
+          \        first, second = (extra.split('，', 1) + ['', ''])[:2]\n        new_body.append(f\"\
+          {converted} | {first} | {second} |\")\n\n    markdown_lines = [\n      \
+          \  f\"{drop_first_col(header1)} | Unnamed | Unnamed |\",\n        f\"{drop_first_col(header2)}\
+          \ | ------ | ------ |\",\n        f\"{drop_first_col(header3)} | 第一层级分类\
+          \ | 第二层级分类 |\",\n        *new_body\n    ]\n    \n    return {\"result\"\
+          : \"\\n\".join(markdown_lines)}"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 2
+        type: code
+        variables:
+        - value_selector:
+          - '1763621185810'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1763546268080'
+          - output
+          value_type: array[string]
+          variable: arg2
+      height: 54
+      id: '1763621592329'
+      position:
+        x: 1042.3361648947246
+        y: -3112.3994231921765
+      positionAbsolute:
+        x: 1042.3361648947246
+        y: -3112.3994231921765
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "def main(arg1: str) -> dict:\n    # 按 '\\n\\n\\n' 分割字符串\n    parts\
+          \ = arg1.split('\\n\\n\\n')\n    \n    # 逻辑判断：\n    # 1. 如果分割后长度大于 1（说明找到了分隔符），取第\
+          \ 2 部分 (索引 1)\n    # 2. 如果分割后长度只有 1（说明没找到分隔符），则取第 1 部分 (索引 0)，即原字符串\n  \
+          \  if len(parts) > 1:\n        result = parts[1]\n    else:\n        result\
+          \ = parts[0]\n    \n    return {\n        \"result\": result\n    }"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1763546268080'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 3
+        type: code
+        variables:
+        - value_selector:
+          - '1763546331798'
+          - text
+          value_type: string
+          variable: arg1
+      height: 54
+      id: '1764144132581'
+      parentId: '1763546268080'
+      position:
+        x: 624.3585410128547
+        y: 77.51571656651049
+      positionAbsolute:
+        x: 15.021482933700668
+        y: -3378.039806365923
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    viewport:
+      x: 846.6254720495324
+      y: 3285.1996924257005
+      zoom: 0.8705505632961248
